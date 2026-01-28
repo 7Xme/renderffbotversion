@@ -23,18 +23,23 @@ python main.py
 
 ## Deployment to Render
 
-### Method 1: Using render.yaml
+### Method 1: Using render.yaml (Recommended)
 1. Connect your GitHub repository to Render
-2. Render will automatically detect the `render.yaml` file
-3. Deploy the service
+2. Render will automatically detect the `render.yaml` file and configure:
+   - **Runtime**: Python 3
+   - **Build Command**: `pip install -r requirements.txt`
+   - **Start Command**: `gunicorn --bind 0.0.0.0:$PORT main:app`
+3. Add environment variables:
+   - `PORT`: `8080` (automatically set by Render)
+   - `PYTHONUNBUFFERED`: `1`
 
 ### Method 2: Manual Setup
 1. Create a new Web Service on Render
 2. Set the following:
    - **Runtime**: Python 3
    - **Build Command**: `pip install -r requirements.txt`
-   - **Start Command**: `python main.py`
-3. Add environment variable:
+   - **Start Command**: `gunicorn --bind 0.0.0.0:$PORT main:app`
+3. Add environment variables:
    - `PORT`: `8080`
    - `PYTHONUNBUFFERED`: `1`
 

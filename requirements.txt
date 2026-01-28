@@ -13,3 +13,4 @@ cfonts
 flask
 colorama
 google-play-scraper
+gunicorn
